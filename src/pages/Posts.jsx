@@ -20,7 +20,10 @@ const Posts = () => {
       <section className="posts">
         {posts.map((post) => (
           <div key={post.id} className="post-card">
-            <img src={post.url} alt="Post image" />
+            <img
+              src={`${import.meta.env.VITE_API_URL}/uploads/posts/${post.url}`}
+              alt={post.title}
+            />
             <div className="post-content">
               <h3>{post.title}</h3>
               <p>{post.short_content}</p>

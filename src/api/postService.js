@@ -1,5 +1,4 @@
 const BASEURL = import.meta.env.VITE_API_URL + "/posts";
-
 import axios from "axios";
 
 export const getPosts = async () => {
@@ -17,7 +16,6 @@ export const updatePost = async (id, post) => {
   const res = await axios.put(`${BASEURL}/${id}`, post, {
     headers: {
       Authorization: `Bearer ${token}`,
-      Accept: "application/json",
     },
   });
   return res.data;
@@ -29,7 +27,6 @@ export const createPost = async (post) => {
   const res = await axios.post(`${BASEURL}`, post, {
     headers: {
       Authorization: `Bearer ${token}`,
-      Accept: "application/json",
     },
   });
   return res.data;

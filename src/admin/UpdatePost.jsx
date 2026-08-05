@@ -8,6 +8,17 @@ const UpdatePost = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const [post, setPost] = useState(null);
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    setImage(file);
+    setPreview(URL.createObjectURL(file));
+  };
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -26,7 +37,18 @@ const UpdatePost = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      updatePost(id, post);
+      const formData = new FormData();
+
+      formData.append("title", post.title);
+      formData.append("short_content", post.short_content);
+      formData.append("content", post.content);
+
+      if (image) {
+        formData.append("image", image);
+      }
+
+      await updatePost(id, formData);
+
       navigate("/admin/posts");
     } catch (error) {
       console.error(error);
@@ -58,15 +80,34 @@ const UpdatePost = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Url</label>
+                <label className="form-label">Current Image</label>
+
+                <div className="mb-2">
+                  <img
+                    src={`${import.meta.env.VITE_API_URL}/uploads/posts/${post.url}`}
+                    alt={post.title}
+                    className="img-thumbnail"
+                    style={{ maxWidth: "250px" }}
+                  />
+                </div>
+
                 <input
-                  name="url"
+                  type="file"
                   className="form-control"
-                  placeholder="Enter post title"
-                  value={post.url}
-                  onChange={handleChange}
-                  required
+                  accept="image/*"
+                  onChange={handleImageChange}
                 />
+
+                {preview && (
+                  <div className="mt-3">
+                    <img
+                      src={preview}
+                      alt="Preview"
+                      className="img-thumbnail"
+                      style={{ maxWidth: "250px" }}
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="mb-3">

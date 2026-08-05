@@ -7,16 +7,35 @@ import { createPost } from "../api/postService";
 const CreatePost = () => {
   const navigate = useNavigate();
   const [post, setPost] = useState({
-    url: "",
     title: "",
     short_content: "",
     content: "",
   });
 
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setImage(file);
+    setPreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      createPost(post);
+      const formData = new FormData();
+      formData.append("title", post.title);
+      formData.append("short_content", post.short_content);
+      formData.append("content", post.content);
+
+      if (image) {
+        formData.append("image", image);
+      }
+
+      await createPost(formData);
+
       navigate("/admin/posts");
     } catch (error) {
       console.error(error);
@@ -48,16 +67,30 @@ const CreatePost = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Url</label>
+                <label className="form-label">Image</label>
+
                 <input
-                  name="url"
+                  type="file"
                   className="form-control"
-                  placeholder="Enter post title"
-                  value={post.url}
-                  onChange={handleChange}
-                  required
+                  accept="image/*"
+                  onChange={handleImageChange}
                 />
               </div>
+
+              {preview && (
+                <div className="mb-3 text-center">
+                  <img
+                    src={preview}
+                    alt="Preview"
+                    className="img-thumbnail"
+                    style={{
+                      maxWidth: "300px",
+                      maxHeight: "250px",
+                      objectFit: "cover",
+                    }}
+                  />
+                </div>
+              )}
 
               <div className="mb-3">
                 <label className="form-label">Short Content</label>

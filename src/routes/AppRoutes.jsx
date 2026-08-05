@@ -13,6 +13,7 @@ import UpdatePost from "../admin/UpdatePost";
 import Register from "../pages/Register";
 import Login from "../pages/Login";
 import ProtectedRoute from "./ProtectedRoute";
+import RegiteredUser from "../pages/RegisterdUser";
 
 const AppRoutes = () => {
   return (
@@ -25,6 +26,7 @@ const AppRoutes = () => {
         <Route path="/posts/:id" element={<SinglePost />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/registereduser" element={<RegiteredUser />} />
       </Route>
 
       <Route element={<ProtectedRoute />}>

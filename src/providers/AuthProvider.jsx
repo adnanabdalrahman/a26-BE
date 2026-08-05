@@ -7,6 +7,7 @@ const AuthProvider = ({ children }) => {
 
   const login = async (data) => {
     localStorage.setItem("token", data.token);
+
     const profile = await getProfile(data.token);
     setUser(profile);
   };
@@ -24,7 +25,6 @@ const AuthProvider = ({ children }) => {
       }
       try {
         const user = await getProfile(token);
-        console.log(user);
         setUser(user);
       } catch (error) {
         console.log(error);

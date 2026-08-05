@@ -57,7 +57,7 @@ const Header = () => {
           </div>
         ) : (
           <div style={styleAuth}>
-            <NavLink to="/admin">Admin</NavLink>
+            {user?.role === "ADMIN" && <NavLink to="/admin">Admin</NavLink>}
             <button
               className="nav-link btn btn-link text-white border-0 bg-transparent"
               onClick={handleLogout}
